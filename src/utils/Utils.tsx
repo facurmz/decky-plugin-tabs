@@ -2,7 +2,7 @@ import { RoutePatch, routerHook } from '@decky/api'
 import { sleep } from '@decky/ui'
 import { FilterType, TabFilterSettings, TabSettings, TabSettingsDictionary } from '@types'
 import { GamepadUIAudio, SFXPath } from '@lib'
-import { trans_string as t } from './i18n'
+import { getCurrentLanguage, trans_string as t } from './i18n'
 import { IconType } from 'react-icons'
 import { IoGameController } from 'react-icons/io5'
 import { FaCompactDisc } from 'react-icons/fa6'
@@ -63,50 +63,75 @@ export function getNonBigIntUserId(low: number, high: number): number {
     return Number(getSteamIdFromParts(low, high) - 76561197960265728n)
 }
 
+function getDefaultTabTitle(steamToken: string, localizedFallback: () => string, english: string): string {
+    if (getCurrentLanguage() === 'es-419') {
+        return window.LocalizationManager.m_mapTokens.get(steamToken) ?? localizedFallback()
+    }
+    return t(steamToken, english, true)
+}
+
 export const defaultTabsSettings: TabSettingsDictionary = {
     GreatOnDeck: {
         id: 'GreatOnDeck',
-        title: t('LibraryTab_DeckGames', 'Great On Deck', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_DeckGames', () => t('LABEL_DEFAULT_TAB_GREAT_ON_DECK', 'Great On Deck'), 'Great On Deck')
+        },
         position: 0,
     },
     GreatOnMachine: {
         id: 'GreatOnMachine',
-        title: t('LibraryTab_GreatOnMachine', 'Great On Machine', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_GreatOnMachine', () => t('LABEL_DEFAULT_TAB_GREAT_ON_MACHINE', 'Great On Machine'), 'Great On Machine')
+        },
         position: 0,
     },
     SteamOSCompatible: {
         id: 'SteamOSCompatible',
-        title: t('LibraryTab_SteamOSCompatibleGames', 'SteamOS Compatible', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_SteamOSCompatibleGames', () => t('LABEL_DEFAULT_TAB_STEAMOS_COMPATIBLE', 'SteamOS Compatible'), 'SteamOS Compatible')
+        },
         position: 0,
     },
     AllGames: {
         id: 'AllGames',
-        title: t('LibraryTab_AllGames', 'All Games', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_AllGames', () => t('LABEL_DEFAULT_TAB_ALL_GAMES', 'All Games'), 'All Games')
+        },
         position: 1,
     },
     Installed: {
         id: 'Installed',
-        title: t('LibraryTab_Installed', 'Installed', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_Installed', () => t('LABEL_DEFAULT_TAB_INSTALLED', 'Installed'), 'Installed')
+        },
         position: 2,
     },
     Favorites: {
         id: 'Favorites',
-        title: t('LibraryTab_Favorites', 'Favorites', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_Favorites', () => t('LABEL_DEFAULT_TAB_FAVORITES', 'Favorites'), 'Favorites')
+        },
         position: 3,
     },
     Collections: {
         id: 'Collections',
-        title: t('LibraryTab_Collections', 'Collections', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_Collections', () => t('LABEL_DEFAULT_TAB_COLLECTIONS', 'Collections'), 'Collections')
+        },
         position: 4,
     },
     DesktopApps: {
         id: 'DesktopApps',
-        title: t('LibraryTab_NonSteam', 'Non-steam', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_NonSteam', () => t('LABEL_DEFAULT_TAB_NON_STEAM', 'Non-steam'), 'Non-steam')
+        },
         position: 5,
     },
     Soundtracks: {
         id: 'Soundtracks',
-        title: t('LibraryTab_Soundtracks', 'Soundtracks', true),
+        get title() {
+            return getDefaultTabTitle('LibraryTab_Soundtracks', () => t('LABEL_DEFAULT_TAB_SOUNDTRACKS', 'Soundtracks'), 'Soundtracks')
+        },
         position: 6,
     },
 }

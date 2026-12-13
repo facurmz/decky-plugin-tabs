@@ -321,7 +321,7 @@ export function steamOSCompatCategoryToLabel(category: number): string {
 export function steamFeatureToLabel(feature: number): string {
     return (
         STEAM_FEATURES_ID_MAP[feature.toString() as keyof typeof STEAM_FEATURES_ID_MAP]?.display_name ??
-        t('LABEL_UNKOWN_STEAM_FEATURE', 'Unkown Steam Feature')
+        t('LABEL_UNKNOWN_STEAM_FEATURE', "Unknown Steam Feature")
     )
 }
 

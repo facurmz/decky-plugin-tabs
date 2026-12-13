@@ -160,7 +160,7 @@ const RegexFilterOptions = ({
 
     return (
         <Field
-            label='Regex'
+            label={t('LABEL_REGEX_FILTER', 'Regex')}
             description={
                 <TextField
                     value={filter.params.regex}
@@ -405,9 +405,9 @@ const MergeFilterOptions = ({
     return (
         <Focusable className='styled-btn'>
             <ButtonItem onClick={onClick}>
-                {(isEditing ? t('LABEL_EDIT', 'Edit') : t('LABEL_CREATE', 'Create')) +
-                    ' ' +
-                    t('TITLE_MERGE_GROUP', 'Merge Group')}
+                {isEditing
+                    ? t('LABEL_EDIT_MERGE_GROUP', 'Edit Merge Group')
+                    : t('LABEL_CREATE_MERGE_GROUP', 'Create Merge Group')}
             </ButtonItem>
             <div style={{ marginTop: '7px' }}>
                 <b>{t('LABEL_MERGE_MODE', 'Merge Mode')}</b> - {getLogicalMode(mergeParams.mode)}

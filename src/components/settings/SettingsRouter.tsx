@@ -5,7 +5,7 @@ import { DocPage } from './docs/DocsPage'
 
 //@ts-ignore
 import docs from './docs/docs.codegen'
-import { trans_string as t } from '@utils'
+import { getCurrentLanguage, trans_string as t } from '@utils'
 import { FaBook, FaTag } from 'react-icons/fa6'
 import { FaCog, FaInfoCircle } from 'react-icons/fa'
 import { General } from './General'
@@ -41,18 +41,26 @@ export const SettingsRouter = () => {
             icon: <FaCog />,
         }
 
-        Object.entries(docs).map(([pageName, doc]) => {
-            pageName = pageName.replace(/_/g, ' ')
+        const docTitles = {
+            Overview: t('TITLE_DOCS_OVERVIEW', 'Overview'),
+            Tabs: t('TITLE_DOCS_TABS', 'Tabs'),
+            Filters: t('TITLE_DOCS_FILTERS', 'Filters'),
+            Tab_Profiles: t('TITLE_DOCS_TAB_PROFILES', 'Tab Profiles'),
+            The_Fix_System: t('TITLE_DOCS_FIX_SYSTEM', 'The Fix System'),
+        }
 
+        const language = getCurrentLanguage()
+        for (const [id, title] of Object.entries(docTitles)) {
+            const pageName = id.replace(/_/g, ' ')
             docPages[pageName] = {
-                title: pageName,
-                content: <DocPage content={doc as string} />,
+                title,
+                content: <DocPage content={docs[`${id}.${language}`] ?? docs[id]} />,
                 route: `${baseRoute}/docs-${pageName.toLowerCase().replace(/ /g, '-')}`,
                 icon: <FaBook />,
                 visible: true,
                 hideTitle: true,
             }
-        })
+        }
 
         return [
             // generalSettings,

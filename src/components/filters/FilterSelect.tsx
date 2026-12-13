@@ -90,7 +90,7 @@ const FilterSelectElement = ({ filterType, focusable, onClick }: FilterSelectEle
                     <div>{FilterLabels()[filterType]}</div>
                     {filterType === 'sd card' && (
                         <small
-                            style={{ fontSize: '0.5em' }}
+                            style={{ fontSize: '0.5em', marginLeft: '4px' }}
                         >{`${t('MESSAGE_REQUIRES_MICROSDECK', 'requires MicroSDeck')} ${requiredMicroSDeckVer}`}</small>
                     )}
                 </div>

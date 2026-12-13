@@ -1,4 +1,4 @@
-import { getCompactTimestamp, validateTabStructure } from '@utils'
+import { getCompactTimestamp, validateTabStructure, trans_string as t } from '@utils'
 import { TabProfileDictionary } from '@state'
 import { USER_BACKUP_NAME } from '../../constants'
 import { call, openFilePicker, toaster } from '@decky/api'
@@ -296,7 +296,7 @@ export class PythonInterop {
         //* Verify the config
         if (!validateTabStructure(tabs)) {
             PythonInterop.error(`Tabs were corrupted when trying to set.`)
-            PythonInterop.toast('Error', 'Config corrupted, please restart.')
+            PythonInterop.toast(t('TITLE_ERROR', 'Error'), t('MESSAGE_CONFIG_CORRUPTED', "Config corrupted, please restart."))
             return
         }
 

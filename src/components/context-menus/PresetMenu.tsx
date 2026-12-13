@@ -56,19 +56,13 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'installation':
                         return (
-                            <MenuGroup label='Installation'>
+                            <MenuGroup label={t('LABEL_INSTALLED_FILTER', 'Installation')}>
                                 {[
-                                    t('LibraryTab_Installed', 'Installed', true),
-                                    t('LABEL_NOT_INSTALLED', 'Not Installed'),
-                                ].map(tabName => (
+                                    { tabName: t('LABEL_PRESET_INSTALLED', 'Installed'), installed: true },
+                                    { tabName: t('LABEL_NOT_INSTALLED', 'Not Installed'), installed: false },
+                                ].map(({ tabName, installed }) => (
                                     <MenuItem
-                                        onClick={() =>
-                                            tabMasterManager.createPresetTab(
-                                                presetName,
-                                                tabName,
-                                                tabName === t('LibraryTab_Installed', 'Installed', true)
-                                            )
-                                        }
+                                        onClick={() => tabMasterManager.createPresetTab(presetName, tabName, installed)}
                                         {...getActionDescription(tabName)}
                                     >
                                         {tabName}
@@ -110,7 +104,7 @@ export const PresetMenuItems = ({ tabMasterManager, isMicroSDeckInstalled }: Pre
                         )
                     case 'platform':
                         return (
-                            <MenuGroup label='Platform'>
+                            <MenuGroup label={t('LABEL_PLATFORM_FILTER', 'Platform')}>
                                 {(['steam', 'nonSteam'] as SteamPlatform[]).map(platform => {
                                     const tabName =
                                         platform === 'nonSteam' ? t('LibraryTab_NonSteam', 'Non-Steam', true) : 'Steam'

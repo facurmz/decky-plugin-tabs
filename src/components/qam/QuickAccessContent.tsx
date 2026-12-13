@@ -86,9 +86,9 @@ export const QuickAccessContent = ({}) => {
 
         const success = await PythonInterop.backupSettings(path)
         if (success) {
-            PythonInterop.toast('Success!', 'Settings backup finished.')
+            PythonInterop.toast(t('TITLE_BACKUP_SUCCESS', 'Success!'), t('MESSAGE_BACKUP_SUCCESS', 'Settings backup finished.'))
         } else {
-            PythonInterop.toast('Error!', 'Settings backup failed.')
+            PythonInterop.toast(t('TITLE_BACKUP_ERROR', 'Error!'), t('MESSAGE_BACKUP_ERROR', 'Settings backup failed.'))
         }
     }
 
@@ -146,8 +146,8 @@ export const QuickAccessContent = ({}) => {
                     <div style={{ margin: '5px', marginTop: '0px' }}>
                         {t('MESSAGE_QAM_DESCRIPTION', 'Here you can add, re-order, or remove tabs from the library.')}
                     </div>
-                    <Field childrenContainerWidth='max' className='no-sep'>
-                        <Focusable style={{ width: '100%', display: 'flex' }}>
+                    <Field childrenContainerWidth='max' className='no-sep tab-master-quick-actions'>
+                        <Focusable style={{ width: '100%', display: 'flex', justifyContent: 'center', gap: '10px' }}>
                             <Focusable className='add-tab-btn'>
                                 <DialogButton
                                     disabled={!tabMasterManager.hasSettingsLoaded}
@@ -156,7 +156,6 @@ export const QuickAccessContent = ({}) => {
                                         width: '42px',
                                         minWidth: 0,
                                         padding: '10px 12px',
-                                        marginLeft: 'auto',
                                         display: 'flex',
                                         justifyContent: 'center',
                                         alignItems: 'center',
@@ -167,7 +166,7 @@ export const QuickAccessContent = ({}) => {
                                     <FaFolderPlus size='1em' />
                                 </DialogButton>
                             </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
+                            <Focusable className='add-tab-btn'>
                                 <DialogButton
                                     disabled={!tabMasterManager.hasSettingsLoaded}
                                     style={{
@@ -175,7 +174,6 @@ export const QuickAccessContent = ({}) => {
                                         width: '42px',
                                         minWidth: 0,
                                         padding: '10px 12px',
-                                        marginLeft: 'auto',
                                         display: 'flex',
                                         justifyContent: 'center',
                                         alignItems: 'center',
@@ -193,7 +191,7 @@ export const QuickAccessContent = ({}) => {
                                     <PiListPlusBold size='1.4em' />
                                 </DialogButton>
                             </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
+                            <Focusable className='add-tab-btn'>
                                 <DialogButton
                                     disabled={!tabMasterManager.hasSettingsLoaded}
                                     style={{
@@ -201,7 +199,6 @@ export const QuickAccessContent = ({}) => {
                                         width: '42px',
                                         minWidth: 0,
                                         padding: '10px 12px',
-                                        marginLeft: 'auto',
                                         display: 'flex',
                                         justifyContent: 'center',
                                         alignItems: 'center',
@@ -212,7 +209,7 @@ export const QuickAccessContent = ({}) => {
                                     <FaSlideshare size='1.4em' />
                                 </DialogButton>
                             </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
+                            <Focusable className='add-tab-btn'>
                                 <DialogButton
                                     disabled={!tabMasterManager.hasSettingsLoaded}
                                     style={{
@@ -220,7 +217,6 @@ export const QuickAccessContent = ({}) => {
                                         width: '42px',
                                         minWidth: 0,
                                         padding: '10px 12px',
-                                        marginLeft: 'auto',
                                         display: 'flex',
                                         justifyContent: 'center',
                                         alignItems: 'center',
@@ -231,7 +227,7 @@ export const QuickAccessContent = ({}) => {
                                     <FaArrowRightToBracket size='1em' rotate={90} />
                                 </DialogButton>
                             </Focusable>
-                            <Focusable className='add-tab-btn' style={{ marginLeft: '10px' }}>
+                            <Focusable className='add-tab-btn'>
                                 <DialogButton
                                     disabled={!tabMasterManager.hasSettingsLoaded}
                                     style={{
@@ -239,13 +235,11 @@ export const QuickAccessContent = ({}) => {
                                         width: '42px',
                                         minWidth: 0,
                                         padding: '10px 12px',
-                                        marginLeft: 'auto',
                                         display: 'flex',
                                         justifyContent: 'center',
                                         alignItems: 'center',
-                                        marginRight: '8px',
                                     }}
-                                    onOKActionDescription={'Backup Settings'}
+                                    onOKActionDescription={t('LABEL_BACKUP_SETTINGS', 'Backup Settings')}
                                     onClick={handleBackupPrompt}
                                 >
                                     <FaArrowUpFromBracket size='1em' />

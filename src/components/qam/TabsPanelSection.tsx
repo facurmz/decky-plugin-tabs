@@ -62,7 +62,7 @@ export const TabsPanelSection = ({ isMicroSDeckInstalled }: TabsPanelSectionProp
         </>
     ) : (
         <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100%' }}>
-            <img alt='Loading...' src='/images/steam_spinner.png' style={{ width: '150px' }} />
+            <img alt={t('LABEL_LOADING', "Loading...")} src='/images/steam_spinner.png' style={{ width: '150px' }} />
         </div>
     )
 }

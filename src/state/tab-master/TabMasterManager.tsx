@@ -981,8 +981,13 @@ export class TabMasterManager {
      * @returns Tab containers for all of the default tabs.
      */
     private addDefaultTabContainer(defaultTabSettings: TabContainer) {
-        this.tabsMap.set(defaultTabSettings.id, defaultTabSettings)
-        return defaultTabSettings
+        const { id } = defaultTabSettings
+        const title = Object.prototype.hasOwnProperty.call(defaultTabsSettings, id)
+            ? defaultTabsSettings[id].title
+            : defaultTabSettings.title
+        const tabContainer = { ...defaultTabSettings, title }
+        this.tabsMap.set(id, tabContainer)
+        return tabContainer
     }
 
     /**

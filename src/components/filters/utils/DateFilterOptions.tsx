@@ -1,10 +1,12 @@
 import { Field, Focusable, Dropdown } from '@decky/ui'
 import { DateObj, DateIncludes, ThresholdCondition, FilterOptionsProps } from '@types'
 import { getDateFilterDisplayData, getTimeframeOptions, getEarlyLateThresholdOptions } from '@utils'
-import { useState, Fragment } from 'react'
+import { useState } from 'react'
 import { DateSelection, DatePicker } from '../../generic/DatePickers'
 import { EnhancedSelectorTransparencyMode, EnhancedSelectorFocusRingMode } from '../../generic/EnhancedSelector'
 import { Slider } from '../../generic/Slider'
+
+type DateFilterMode = DateIncludes | 'byDaysAgo' | 'byUnknown'
 
 /**
  * The options for a date filter.
@@ -16,20 +18,24 @@ export const DateFilterOptions = ({
     containingGroupFilters,
 }: FilterOptionsProps<'last played' | 'release date' | 'purchase date'>) => {
     const dateFilterType = filter.type
-    const [date, setDate] = useState<DateObj | undefined>(filter.params.date)
-    const [dateIncludes, setDateIncludes] = useState<DateIncludes>(
-        filter.params.date
-            ? filter.params.date.day === undefined
+    const [mode, setMode] = useState<DateFilterMode>(
+        filter.params.isUnknown
+            ? 'byUnknown'
+            : filter.params.daysAgo !== undefined
+              ? 'byDaysAgo'
+              : filter.params.date && filter.params.date.day === undefined
                 ? filter.params.date.month === undefined
                     ? DateIncludes.yearOnly
                     : DateIncludes.monthYear
                 : DateIncludes.dayMonthYear
-            : DateIncludes.dayMonthYear
+    )
+    const [date, setDate] = useState<DateObj | undefined>(
+        mode === 'byDaysAgo' || mode === 'byUnknown' ? undefined : filter.params.date
     )
     const [thresholdType, setThresholdType] = useState<ThresholdCondition>(filter.params.condition)
-    const [byDaysAgo, setByDaysAgo] = useState(filter.params.daysAgo !== undefined)
-    const [byUnknown, setByUnknown] = useState(filter.params.isUnknown !== undefined)
     const [daysAgo, setDaysAgo] = useState<number>(filter.params.daysAgo ?? 30)
+    const byDaysAgo = mode === 'byDaysAgo'
+    const byUnknown = mode === 'byUnknown'
 
     function onDateChange(dateSelection: DateSelection) {
         const updatedFilter = { ...filter }
@@ -49,40 +55,22 @@ export const DateFilterOptions = ({
         setThresholdType(threshType)
     }
 
-    function onByDaysAgoChange(byDaysAgo: boolean) {
-        const updatedFilter = { ...filter }
+    function onModeChange({ data: nextMode }: { data: DateFilterMode }) {
+        const params = { ...filter.params }
+        delete params.daysAgo
+        delete params.isUnknown
 
-        if (byDaysAgo) {
-            delete updatedFilter.params.date
-            updatedFilter.params.daysAgo = daysAgo
-        } else {
-            delete updatedFilter.params.daysAgo
-            updatedFilter.params.date = date
+        if (nextMode === 'byDaysAgo' || nextMode === 'byUnknown' || byDaysAgo || byUnknown) {
+            delete params.date
+            setDate(undefined)
         }
+        if (nextMode === 'byDaysAgo') params.daysAgo = daysAgo
+        if (nextMode === 'byUnknown') params.isUnknown = true
 
         const updatedFilters = [...containingGroupFilters]
-        updatedFilters[index] = updatedFilter
-
+        updatedFilters[index] = { ...filter, params }
         setContainingGroupFilters(updatedFilters)
-        setByDaysAgo(byDaysAgo)
-    }
-
-    function onByUnknownChange(byUnknown: boolean) {
-        const updatedFilter = { ...filter }
-
-        if (byUnknown) {
-            delete updatedFilter.params.date
-            updatedFilter.params.isUnknown = byUnknown
-        } else {
-            delete updatedFilter.params.isUnknown
-            updatedFilter.params.date = date
-        }
-
-        const updatedFilters = [...containingGroupFilters]
-        updatedFilters[index] = updatedFilter
-
-        setContainingGroupFilters(updatedFilters)
-        setByUnknown(byUnknown)
+        setMode(nextMode)
     }
 
     function onSliderChange(value: number) {
@@ -96,12 +84,10 @@ export const DateFilterOptions = ({
 
     return (
         <Field
-            label={getDateFilterDisplayData(dateFilterType, date, daysAgo, byUnknown, thresholdType)}
+            label={getDateFilterDisplayData(dateFilterType, date, byDaysAgo ? daysAgo : undefined, byUnknown, thresholdType)}
             description={
                 <Focusable style={{ display: 'flex', flexDirection: 'row' }}>
-                    {byUnknown ? (
-                        <></>
-                    ) : byDaysAgo ? (
+                    {byUnknown ? null : byDaysAgo ? (
                         <Slider value={daysAgo} min={0} max={3000} onChange={onSliderChange} />
                     ) : (
                         <DatePicker
@@ -109,7 +95,7 @@ export const DateFilterOptions = ({
                             modalType='simple'
                             buttonContainerStyle={{ flex: 1 }}
                             onChange={onDateChange}
-                            dateIncludes={dateIncludes}
+                            dateIncludes={mode}
                             selectedDate={date}
                             toLocaleStringOptions={{ dateStyle: 'long' }}
                             animate={true}
@@ -128,20 +114,8 @@ export const DateFilterOptions = ({
                     >
                         <Dropdown
                             rgOptions={getTimeframeOptions()}
-                            selectedOption={dateIncludes}
-                            onChange={option => {
-                                if (option.data === 'byUnknown') {
-                                    if (byDaysAgo) onByDaysAgoChange(false)
-                                    onByUnknownChange(true)
-                                } else if (option.data === 'byDaysAgo') {
-                                    if (byUnknown) onByUnknownChange(false)
-                                    onByDaysAgoChange(true)
-                                } else {
-                                    if (byUnknown) onByUnknownChange(false)
-                                    if (byDaysAgo) onByDaysAgoChange(false)
-                                    setDateIncludes(option.data)
-                                }
-                            }}
+                            selectedOption={mode}
+                            onChange={onModeChange}
                         />
                     </div>
                     {!byUnknown && (

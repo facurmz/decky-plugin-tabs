@@ -5,7 +5,7 @@ import de from '@localization/de_DE.json'
 import fi from '@localization/fi_FI.json'
 import el from '@localization/el_GR.json'
 import es from '@localization/es_ES.json'
-import es419 from '@localization/ca_ES.json'
+import es419 from '@localization/es_419.json'
 import fr from '@localization/fr_FR.json'
 import it from '@localization/it_IT.json'
 import ja from '@localization/ja_JP.json'
@@ -184,7 +184,7 @@ export const LANGS: Record<string, LanguageConfig> = {
 }
 
 let cachedLang: string | undefined
-const getCurrentLanguage = (): string => {
+export const getCurrentLanguage = (): string => {
     if (cachedLang) return cachedLang
 
     const lang = window.LocalizationManager.m_rgLocalesToUse[0]

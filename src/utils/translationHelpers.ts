@@ -171,7 +171,9 @@ export function getDateFilterDisplayData(
         }
     }
 
-    return prefix + displayData.replace('{daysAgo}', daysAgo!.toString())
+    if (daysAgo === undefined) return t('LABEL_SELECT_DATE', 'Select Date...')
+
+    return prefix + displayData.replace('{daysAgo}', daysAgo.toString())
 }
 
 export function getAchievementDisplayData(condition: ThresholdCondition) {
@@ -200,7 +202,7 @@ export function getSizeOnDiskDisplayData(gbThreshold: number, condition: Thresho
 
 export function getAppCategoryLabels(cat: 'games' | 'music' | 'soundtracks' | 'software' | 'hidden'): string {
     if (cat === 'games') {
-        return t('AppTypeLabel_game', 'Games', true)
+        return t('LABEL_INCLUDE_CATEGORY_GAMES', 'Games')
     }
 
     if (cat === 'music' || cat === 'soundtracks') {

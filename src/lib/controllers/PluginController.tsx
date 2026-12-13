@@ -3,23 +3,22 @@ import { PythonInterop } from './PythonInterop'
 import { SteamController } from './SteamController'
 import { LogController } from './LogController'
 import { TabMasterManager } from '@state'
-import { getCurrentUserId } from '@utils'
+import { getCurrentUserId, trans_string as t } from '@utils'
 import { DestructiveModal } from '../../components/generic/DestructiveModal'
 import { Unregisterer } from '@types'
 
 function showMigrationModal(okCallback: () => Promise<void>, cancelCallback: () => Promise<void>) {
     showModal(
         <ConfirmModal
-            strOKButtonText={'Transfer'}
+            strOKButtonText={t('LABEL_TRANSFER_LEGACY_SETTINGS', "Transfer")}
             onOK={okCallback}
-            strCancelButtonText={'Discard'}
+            strCancelButtonText={t('LABEL_DISCARD_LEGACY_SETTINGS', "Discard")}
             onCancel={async () => {
                 showDiscardConfirm(cancelCallback, async () => showMigrationModal(okCallback, cancelCallback))
             }}
-            strTitle='TabMaster: Legacy Settings Found'
+            strTitle={t('TITLE_LEGACY_SETTINGS_FOUND', "TabMaster: Legacy Settings Found")}
         >
-            TabMaster now saves settings and tabs for each user of the device. Would you like to transfer this device's
-            previous settings to your account?
+            {t('MESSAGE_TRANSFER_LEGACY_SETTINGS', "TabMaster now saves settings and tabs for each user of the device. Would you like to transfer this device's previous settings to your account?")}
         </ConfirmModal>
     )
 }
@@ -27,13 +26,13 @@ function showMigrationModal(okCallback: () => Promise<void>, cancelCallback: () 
 function showDiscardConfirm(okCallback: () => Promise<void>, onCancel: () => Promise<void>) {
     showModal(
         <DestructiveModal
-            strOKButtonText={'Confirm'}
+            strOKButtonText={t('LABEL_CONFIRM_LEGACY_DISCARD', 'Confirm')}
             onOK={okCallback}
-            strCancelButtonText={'Back'}
+            strCancelButtonText={t('Button_Back', 'Back', true)}
             onCancel={onCancel}
-            strTitle='Are You Sure?'
+            strTitle={t('TITLE_CONFIRM_DISCARD_LEGACY_SETTINGS', "Are You Sure?")}
         >
-            Are you sure you want to discard the previous settings? This can't be undone.
+            {t('MESSAGE_CONFIRM_DISCARD_LEGACY_SETTINGS', "Are you sure you want to discard the previous settings? This can't be undone.")}
         </DestructiveModal>
     )
 }
@@ -69,7 +68,7 @@ export class PluginController {
                     await PluginController.init()
                     onMount()
                 } else {
-                    PythonInterop.toast('Error', 'Failed to initialize, try restarting.')
+                    PythonInterop.toast(t('TITLE_ERROR', 'Error'), t('MESSAGE_INITIALIZATION_FAILED', "Failed to initialize, try restarting."))
                 }
             },
             async username => {

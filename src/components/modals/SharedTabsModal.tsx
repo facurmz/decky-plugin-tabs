@@ -105,7 +105,7 @@ export const SharedTabsModal = ({ closeModal, onConfirm, tabMasterManager }: Sha
                         {/* From Decky-SGDB */}
                         <div className={joinClassNames('spinnyboi', !loading ? 'loaded' : '')}>
                             {/* cant use <SteamSpinner /> cause it has some extra elements that break the layout */}
-                            <img alt='Loading...' src='/images/steam_spinner.png' />
+                            <img alt={t('LABEL_LOADING', "Loading...")} src='/images/steam_spinner.png' />
                         </div>
 
                         {tabsByUser.map((userTabs, i) => (

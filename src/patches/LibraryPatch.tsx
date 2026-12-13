@@ -4,7 +4,7 @@ import { ReactElement, useEffect, useState } from 'react'
 import { TabMasterManager, CustomTabContainer } from '@state'
 import { LogController, MicroSDeckInterop } from '@lib'
 import { LibraryMenu } from '../components/context-menus/LibraryMenu'
-import { addPatch, flattenDefaultTab } from '@utils'
+import { addPatch, flattenDefaultTab, trans_string as t } from '@utils'
 import type { SteamTab, TabAppGridComponent, TabContext as TabContextType } from '@types'
 
 let TabAppGridComponentDef: TabAppGridComponent | undefined
@@ -113,7 +113,7 @@ export const patchLibrary = (tabMasterManager: TabMasterManager): RoutePatch => 
                                             const footer = {
                                                 ...(tabTemplate.footer ?? {}),
                                                 onMenuButton: getShowMenu(tabContainer.id, tabMasterManager),
-                                                onMenuActionDescription: 'Tab Master',
+                                                onMenuActionDescription: t('TITLE_TABS', 'Tab Master'),
                                             }
                                             return (
                                                 (tabContainer as CustomTabContainer).getActualTab(
@@ -129,7 +129,7 @@ export const patchLibrary = (tabMasterManager: TabMasterManager): RoutePatch => 
                                             const defaultTab = tabs.find(actualTab => {
                                                 if (actualTab.id === tabContainer.id) {
                                                     if (!actualTab.footer) actualTab.footer = {}
-                                                    actualTab.footer.onMenuActionDescription = 'Tab Master'
+                                                    actualTab.footer.onMenuActionDescription = t('TITLE_TABS', 'Tab Master')
                                                     actualTab.footer.onMenuButton = getShowMenu(
                                                         tabContainer.id,
                                                         tabMasterManager

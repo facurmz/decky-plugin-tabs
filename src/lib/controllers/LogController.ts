@@ -1,4 +1,4 @@
-import { debounce } from '@utils'
+import { debounce, trans_string as t } from '@utils'
 import { PythonInterop } from './PythonInterop'
 
 const errorToastLimit = 10
@@ -83,7 +83,7 @@ export class LogController {
             PythonInterop.error(msg)
             LogController.error(...args)
             if (!LogController.errorCounts[msg]) LogController.errorCounts[msg] = 0
-            if (LogController.errorCounts[msg] <= errorToastLimit) PythonInterop.toast('TAB MASTER ERROR', msg)
+            if (LogController.errorCounts[msg] <= errorToastLimit) PythonInterop.toast(t('TITLE_TABMASTER_ERROR', "TAB MASTER ERROR"), msg)
             LogController.errorCounts[msg]++
             LogController.errorFlag = true
         },

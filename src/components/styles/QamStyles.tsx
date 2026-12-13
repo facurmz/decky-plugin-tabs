@@ -26,6 +26,10 @@ export const QamStyles = ({}) => {
       .tab-master-scope .${quickAccessControlsClasses.PanelSection} {
         padding: 0px;
       }
+      .tab-master-scope .tab-master-quick-actions + .${quickAccessControlsClasses.PanelSection},
+      .tab-master-scope .${quickAccessControlsClasses.PanelSection} + .${quickAccessControlsClasses.PanelSection} {
+        margin-top: 8px;
+      }
       .tab-master-scope .${quickAccessControlsClasses.PanelSectionTitle} {
         margin-top: 3px;
         margin-left: 5px;

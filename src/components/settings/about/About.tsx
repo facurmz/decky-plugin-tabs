@@ -41,7 +41,7 @@ export const About = () => {
                                     <div className='img-container'>
                                         <img
                                             src='https://raw.githubusercontent.com/Tormak9970/TabMaster/main/assets/thumbnail.png'
-                                            alt='TabMaster Splashscreen'
+                                            alt={t('ALT_TABMASTER_SPLASHSCREEN', "TabMaster Splashscreen")}
                                             style={{
                                                 width: '100%',
                                             }}

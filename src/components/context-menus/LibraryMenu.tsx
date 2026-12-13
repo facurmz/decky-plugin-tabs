@@ -6,6 +6,8 @@ import {
     MenuGroup,
     ReorderableEntry,
     ReorderableList,
+    afterPatch,
+    findInReactTree,
     MenuItemProps,
     gamepadContextMenuClasses,
 } from '@decky/ui'
@@ -24,6 +26,14 @@ import { showAddCollectionModal } from '../modals/AddCollectionModal'
 import { trans_string as t } from '@utils'
 import { TabContainer } from '@types'
 
+// Decky's ReorderableList does not expose a prop for its controller hint.
+const libraryMenuComponents = { ReorderableList }
+afterPatch(libraryMenuComponents, 'ReorderableList', (_args, result) => {
+    const control = findInReactTree(result, element => element?.props?.onSecondaryActionDescription === 'Reorder')
+    if (control) control.props.onSecondaryActionDescription = t('LABEL_REORDER', 'Reorder')
+    return result
+})
+
 export interface LibraryMenuProps {
     closeMenu: () => void
     selectedTabId: string
@@ -41,7 +51,7 @@ export const LibraryMenu = ({ closeMenu, selectedTabId, tabMasterManager }: Libr
             //@ts-ignore
             label={
                 <div>
-                    <h3 style={{ margin: 0 }}>Tab Master</h3>
+                    <h3 style={{ margin: 0 }}>{t('TITLE_TABS', 'Tab Master')}</h3>
                     <small>{tabMasterManager.getTabs().tabsMap.get(selectedTabId)?.title}</small>
                 </div>
             }
@@ -79,7 +89,7 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
                 onOKActionDescription={t('LABEL_ADD_TAB', 'Add Tab')}
                 onClick={() => showModalNewTab(tabMasterManager)}
             >
-                Add Tab
+                {t('LABEL_ADD_TAB', 'Add Tab')}
             </MenuItem>
             <MenuGroup label={t('LABEL_QUICK_TABS', 'Quick Tabs')}>
                 <PresetMenuItems tabMasterManager={tabMasterManager} isMicroSDeckInstalled={isMicroSDeckInstalled} />
@@ -92,7 +102,7 @@ const LibraryMenuItems = ({ selectedTabId, closeMenu, isMicroSDeckInstalled }: L
                     className='tab-master-library-menu-reorderable-group'
                     onOKActionDescription=''
                 >
-                    <ReorderableList<TabIdEntryType>
+                    <libraryMenuComponents.ReorderableList<TabIdEntryType>
                         entries={visibleTabsList.map(tabContainer => {
                             return {
                                 label: (
